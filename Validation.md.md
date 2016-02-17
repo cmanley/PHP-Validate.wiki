@@ -61,7 +61,7 @@ Null arguments are ignored (with true as result) since checking if a value is nu
     void validate_ex(mixed $arg)
 
 This convenience method is meant for stand-alone use. 
-It simply wraps the validate() method and throws a [ValidationCheckException](ValidationCheckException.md) on failure.
+It simply wraps the [validate()](#validate) method and throws a [ValidationCheckException](ValidationCheckException.md) on failure.
 
 
 ### getLastFailure
