@@ -154,4 +154,4 @@ Validates the given argument reference. If 'before' or 'after' callback options 
 
     void validate_ex(mixed &$arg)
 
-This simply a wraps the validate() method in order to throw a [ValidationCheckException](ValidationCheckException.md) on failure instead of returning a boolean.
+This simply wraps the validate() method in order to throw a [ValidationCheckException](ValidationCheckException.md) on failure instead of returning a boolean.
