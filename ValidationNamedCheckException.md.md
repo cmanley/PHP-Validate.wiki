@@ -26,10 +26,10 @@ Methods
 Constructor.
 
 #### Arguments
-* $name **string** - _name of check that failed_
-* $check **string** - _name of check that failed_
+* $name **string** - _the checked parameter/key_
+* $check **string** - _name of the check that failed_
 * $value **mixed** - _the value that isn't valid_
-* $message **string** - _optional custom message_
+* $message **string** - _optional custom message; if not given, then a generic message is created based on the other arguments_
 
 
 
