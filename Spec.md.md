@@ -1,13 +1,17 @@
-TODO Spec
-===============
+Validate\Spec
+=============
 
-Validation class.
+A Spec object encapsulates a Validation object as well as some extra attributes.
+See the constructor documentation for all the possible parameters.
+The Spec class is rarely used stand-alone since it is only able to validate a single value.
 
-Encapsulates a validation object, as well as some extra specification options, and can validate single values.
-The Spec class is rarely used stand-alone as it is only able to validate a single value.
+* Class name: Spec
+* Namespace: Validate
 
-SYNOPSIS:
+SYNOPSIS
+--------
 
+```php
 // Typical creation:
 $spec = new Validate\Spec(array(
 	'optional'		=> true,
@@ -47,105 +51,7 @@ $spec = new Validate\Spec(array(
 
 // And finally validating something:
 print (int) $spec->validate("hay") . "\n";
-
-
-* Class name: Spec
-* Namespace: Validate
-
-
-
-
-
-Properties
-----------
-
-
-### $allow_empty
-
-    protected mixed $allow_empty = false
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $default
-
-    protected mixed $default
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $description
-
-    protected mixed $description
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $before
-
-    protected mixed $before
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $after
-
-    protected mixed $after
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $optional
-
-    protected mixed $optional = false
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $validation
-
-    protected mixed $validation
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $last_failure
-
-    protected mixed $last_failure
-
-
-
-
-
-* Visibility: **protected**
+```
 
 
 Methods
@@ -154,179 +60,98 @@ Methods
 
 ### __construct
 
-    mixed Validate\Spec::__construct(array $args)
+    __construct(array $args)
 
 Constructor.
 
 The following options are supported:
-<pre>
-allow_empty	: boolean, allow empty strings to be validated and pass optional check
-before		: callback that takes a reference to the value as argument so that it can mutate it before validation
-after		: callback that takes a reference to the value as argument so that it can mutate it after validation
-default		: any non-null value (even closures!); using this causes null arguments to bypass validation and callbacks
-optional	: boolean, if true, then null values are allowed
-description	: optional description used in exception messages
-validation	: Validation object
-</pre>
 
-If unknown arguments are passed and no "validation" option is given, then the Validation object is created using those arguments.
+| Key | Description |
+| --- | ----------- |
+| allow_empty   | boolean, allow empty strings to be validated and pass optional check
+| before        | callback that takes a reference to the value as argument so that it can mutate it before validation
+| after         | callback that takes a reference to the value as argument so that it can mutate it after validation
+| default       | any non-null value (even closures!); using this causes null arguments to bypass validation and | | callbacks
+| optional      | boolean, if true, then null values are allowed
+| description   | optional description used in exception messages
+| validation    | Validation object
 
-* Visibility: **public**
-
-
-#### Arguments
-* $args **array** - &lt;p&gt;associative array of options&lt;/p&gt;
-
+For convenience sake, if unknown arguments are passed and no "validation" option is given, then the Validation object is created using those arguments.
 
 
 ### __get
 
-    mixed Validate\Spec::__get($key)
+    mixed __get($key)
 
-PHP magic method that provides public readonly access to protected properties.
-
-All options passed into the constructor can be read using property accessors, e.g. print $spec->optional . "\n";
-
-* Visibility: **public**
-
-
-#### Arguments
-* $key **mixed**
+Don't call this. This PHP magic method provides public readonly access to protected properties. All options passed into the constructor can be read using property accessors, e.g. `print $spec->optional . "\n";`
 
 
 
 ### allow_empty
 
-    boolean Validate\Spec::allow_empty()
+    boolean allow_empty()
 
-Return the allow_empty option as passed into the constructor.
-
-
-
-* Visibility: **public**
-
-
+Returns the value of the 'allow_empty' option as passed into the constructor.
 
 
 ### getDefault
 
-    string|null Validate\Spec::getDefault()
+    string|null getDefault()
 
-Return the option as passed into the constructor.
-
-
-
-* Visibility: **public**
-
-
+Returns the value of the 'default' option as passed into the constructor.
 
 
 ### description
 
-    string|null Validate\Spec::description()
+    string|null description()
 
-Return the option as passed into the constructor.
-
-
-
-* Visibility: **public**
-
-
+Returns the value of the 'description' option as passed into the constructor.
 
 
 ### before
 
-    boolean Validate\Spec::before()
+    boolean before()
 
-Return the before option as passed in the constructor.
-
-
-
-* Visibility: **public**
-
-
+Returns the value of the 'before' option as passed in the constructor.
 
 
 ### after
 
-    boolean Validate\Spec::after()
+    boolean after()
 
-Return the after option as passed in the constructor.
-
-
-
-* Visibility: **public**
-
-
+Returns the value of the 'after' option as passed in the constructor.
 
 
 ### optional
 
-    boolean Validate\Spec::optional()
+    boolean optional()
 
-Return the optional option as passed in the constructor.
-
-
-
-* Visibility: **public**
-
-
+Returns the value of the optional option as passed in the constructor.
 
 
 ### validation
 
-    \Validate\Validation|null Validate\Spec::validation()
+    \Validate\Validation|null validation()
 
-Return the nocase validation as passed in the constructor.
-
-
-
-* Visibility: **public**
-
-
+Return the value of the 'validation' option as passed in the constructor or created by the constructor.
 
 
 ### getLastFailure
 
-    string Validate\Spec::getLastFailure()
+    string|null getLastFailure()
 
-Return the name of the check the last validation failed on.
-
-
-
-* Visibility: **public**
-
-
+Return the name of the check that the last validation failed on.
 
 
 ### validate
 
-    boolean Validate\Spec::validate($arg)
+    boolean validate(&$arg)
 
-Validates the given argument.
-
-
-
-* Visibility: **public**
-
-
-#### Arguments
-* $arg **mixed**
-
+Validates the given argument reference. If 'before' or 'after' callback options were passed into the constructor, then these are applied to the argument in order to modify it in place, which is why it is passed by reference.
 
 
 ### validate_ex
 
-    mixed Validate\Spec::validate_ex($arg)
+    void validate_ex(&$arg)
 
-Validates the given argument and throws a ValidationCheckException on failure.
-
-
-
-* Visibility: **public**
-
-
-#### Arguments
-* $arg **mixed**
-
- 
+This is an alternative to the validate() method that throws a ValidationCheckException on failure instead of returning a boolean.
