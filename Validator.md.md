@@ -1,7 +1,9 @@
 Validator
 =========
 
-Encapsulates a field definition.
+Validator objects use their internal [Specs](Specs.md) to validate and possibly modify (associative) arrays.
+Typical arrays that often require validation are those from form submissions, reading CSV records, and function 
+array-type arguments.
 
 SYNOPSIS
 --------
