@@ -1,5 +1,5 @@
-Specs
-=====
+Validate\Specs
+==============
 
 A Specs object is simply a collection of Spec objects.
 Specs objects behave as (associative) arrays since they implement the Countable, IteratorAggregate, and ArrayAccess interfaces.
