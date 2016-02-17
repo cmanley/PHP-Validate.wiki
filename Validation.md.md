@@ -1,7 +1,7 @@
 Validate\Validation
 ===============
 
-The Validation class encapsulates validations for validating single non-null values.
+The Validation class encapsulates checks for validating single non-null values.
 This class may be used stand-alone, but it is typically used as a parameter for the [Spec](Spec.md) constructor.
 
 * Class name: Validation
@@ -16,10 +16,10 @@ Methods
 
     __construct(array $args)
 
-The constructor takes an optional associative array of validations and/or options.
-Passing nothing or an empty array will cause the the object to treat everything as valid.
+The constructor takes an optional associative array of checks and/or options.
+Passing nothing or an empty array will cause the object to treat everything it validates as valid.
 
-Supported validation arguments, in the order that they are checked during validation:
+Supported check arguments:
 
 Key | Description
 --- | ---
