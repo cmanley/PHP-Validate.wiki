@@ -3,7 +3,7 @@ Validate\Validation
 
 Validation class.
 Encapsulates validations for validating single values.
-This class may be used stand-alone.
+This class may be used stand-alone, but it is typically used as a parameter for the [Spec](Spec.md) constructor.
 
 * Class name: Validation
 * Namespace: Validate
@@ -20,7 +20,7 @@ Methods
 The constructor takes an optional associative array of validations and/or options.
 Passing nothing or an empty array will cause the the object to treat everything as valid.
 
-List of supported validation arguments, in the order that they are checked during validation:
+Supported validation arguments, in the order that they are checked during validation:
 
 Key | Description
 --- | ---
@@ -39,70 +39,41 @@ callback       | boolean closure function that receives the value as argument
 callbacks      | associative array of boolean closure functions that receive the value as argument
 allowed_values | array of scalars;<br/>if the test value is a scalar, then it must match one of the values in 'allowed_values';<br/>if the test value is an array, then all of it's values must match any of the values in 'allowed_values'
 
+Supported options:
 
-The following options are supported:
-
-Key | Description
---- | ---
+Key    | Description
+------ | ---
 nocase | (boolean, makes allowed_values check case insensitive)
 
 
-
-### __get
-
-    mixed Validate\Validation::__get($key)
-
-PHP magic method that provides public readonly access to protected properties.
-
-All options passed into the constructor can be read using property accessors, e.g. print $validation->regex . "\n";
-
-* Visibility: **public**
-
-
-#### Arguments
-* $key **mixed**
-
-
-
-### getLastFailure
-
-    string Validate\Validation::getLastFailure()
-
-Return the name of the check the last validation failed on.
-
-
-
-* Visibility: **public**
-
-
+All arguments passed to the constructor, can be accessed using read-only property accessors, e.g.: 
+```php
+print $validation->regex . "\n";
+```
 
 
 ### validate
 
-    boolean Validate\Validation::validate(mixed $arg)
+    boolean validate(mixed $arg)
 
-Validates the given argument if it is non-null.
-
-
-
-* Visibility: **public**
-
-
-#### Arguments
-* $arg **mixed**
-
+Validates the given argument and returns the boolean result.
+Null arguments are ignored (with true as result) since checking if a value is null or not is the task of the [Spec](Spec.md) class. 
 
 
 ### validate_ex
 
-    mixed Validate\Validation::validate_ex(mixed $arg)
+    void validate_ex(mixed $arg)
 
-Validates the given argument and throws a ValidationCheckException on failure.
-
-This method is meant for stand-alone use.
-
-* Visibility: **public**
+This convenience method is meant for stand-alone use. 
+It simply wraps the validate() method and throws a [ValidationCheckException](ValidationCheckException.md) on failure.
 
 
-#### Arguments
-* $arg **mixed**
+### getLastFailure
+
+    string getLastFailure()
+
+Return the name of the check the last validation failed on. If the last validation was successful, then this method will return null. Examples of results:
+* 'max_length'
+* 'regex'
+* 'callback'
+* 'email (callback)' - in case one passed a 'callbacks' argument with key 'email' to the constructor. 
