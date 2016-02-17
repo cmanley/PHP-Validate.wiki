@@ -9,7 +9,7 @@ You can use it to validate almost anything, but typically it can be used for val
 *  PHP 5.3.0 or newer
 
 ### Usage:
-All the classes contain PHP documentation, so you can start by reading the [API documention](classes.md).
+All the classes contain PHP documentation, so you can start by reading the [API documentation](classes.md).
 
 **Example of function associative array parameter validation:**
 ```php
