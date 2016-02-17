@@ -72,4 +72,4 @@ Return the name of the check the last validation failed on. If the last validati
 * 'max_length'
 * 'regex'
 * 'callback'
-* 'email (callback)' - in case one passed a 'callbacks' argument with key 'email' to the constructor. 
+* 'email (callback)' _in case one passed a 'callbacks' argument with key 'email' to the constructor_
