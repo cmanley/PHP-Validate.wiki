@@ -71,7 +71,7 @@ The following options are supported:
 | allow_empty   | boolean, allow empty strings to be validated and pass 'optional' check
 | before        | callback that takes a reference to the value as argument so that it can mutate it before validation
 | after         | callback that takes a reference to the value as argument so that it can mutate it after validation
-| default       | any non-null value (even closures!); using this causes null arguments to bypass validation and | | callbacks
+| default       | any non-null value (even closures!); null arguments to validate() are replaced with this (or it's result in if it's a closure).
 | optional      | boolean, if true, then null values are allowed
 | description   | optional description used in exception messages
 | validation    | Validation object
