@@ -1,227 +1,84 @@
-TODO: Specs
-===============
+Specs
+=====
 
-Encapsulates an (associative) array of Spec objects.
-
-
-
+A Specs object is simply a collection of Spec objects.
+Specs objects behave as (associative) arrays since they implement the Countable, IteratorAggregate, and ArrayAccess interfaces.
 
 * Class name: Specs
 * Namespace: Validate
 * This class implements: Countable, IteratorAggregate, ArrayAccess
 
 
-
-
-Properties
-----------
-
-
-### $pairs
-
-    private mixed $pairs
-
-
-
-
-
-* Visibility: **private**
-
-
-### $boolean_spec_true
-
-    private mixed $boolean_spec_true
-
-
-
-
-
-* Visibility: **private**
-* This property is **static**.
-
-
-### $boolean_spec_false
-
-    private mixed $boolean_spec_false
-
-
-
-
-
-* Visibility: **private**
-* This property is **static**.
-
-
 Methods
 -------
 
-
 ### __construct
 
-    mixed Validate\Specs::__construct(array $pairs)
+    __construct(array $pairs)
 
-Constructor.
-
+The constructor takes an (associative) array of name => value pairs as argument.
 Typically, values must be Spec objects.
-If boolean values are given, then these are converted into a Spec object with optional => !boolean.
-If array values are given, then these are passed as arguments into the constructor of a new Spec object.
-
-* Visibility: **public**
-
-
-#### Arguments
-* $pairs **array**
-
-
-
-### _booleanToSpec
-
-    mixed Validate\Specs::_booleanToSpec(boolean $value)
-
-Returns a Spec object for the given boolean value.
-
-This is used internally when assigning boolean values instead of Spec objects.
-
-* Visibility: **private**
-* This method is **static**.
-
-
-#### Arguments
-* $value **boolean**
-
-
-
-### _checkKeyValuePair
-
-    mixed Validate\Specs::_checkKeyValuePair(string $key, $value)
-
-Checks the given key value pair.
-
-
-
-* Visibility: **private**
-* This method is **static**.
-
-
-#### Arguments
-* $key **string**
-* $value **mixed**
-
+For convenience sake, the following non-Spec type values are also allowed:
+* boolean - _then these are converted into a Spec object with 'optional' => !$value_
+* array - _these are used as arguments to create a new Spec object_
 
 
 ### count
 
-    integer Validate\Specs::count()
+    integer count()
 
-Return count of items in collection.
-
-Implements countable
-
-* Visibility: **public**
-
+Implements countable. Returns the number of Spec objects in the collection.
 
 
 
 ### getIterator
 
-    \Validate\ArrayIterator Validate\Specs::getIterator()
+    ArrayIterator getIterator()
 
-Implements IteratorAggregate
-
-
-
-* Visibility: **public**
-
+Implements IteratorAggregate.
 
 
 
 ### offsetSet
 
-    mixed Validate\Specs::offsetSet($offset, $value)
+    void offsetSet($offset, $value)
 
-Implements ArrayAccess
-
-
-
-* Visibility: **public**
-
-
-#### Arguments
-* $offset **mixed**
-* $value **mixed**
+Implements ArrayAccess.
 
 
 
 ### offsetExists
 
-    boolean Validate\Specs::offsetExists($offset)
+    boolean offsetExists($offset)
 
-Implements ArrayAccess
-
-
-
-* Visibility: **public**
-
-
-#### Arguments
-* $offset **mixed**
-
+Implements ArrayAccess.
 
 
 ### offsetUnset
 
-    mixed Validate\Specs::offsetUnset($offset)
+    void offsetUnset($offset)
 
-Implements ArrayAccess
-
-
-
-* Visibility: **public**
-
-
-#### Arguments
-* $offset **mixed**
-
+Implements ArrayAccess.
 
 
 ### offsetGet
 
-    boolean Validate\Specs::offsetGet($offset)
+    boolean offsetGet($offset)
 
 Implements ArrayAccess
-
-
-
-* Visibility: **public**
-
-
-#### Arguments
-* $offset **mixed**
 
 
 
 ### toArray
 
-    array Validate\Specs::toArray()
+    array toArray()
 
-Returns the collection as an array.
-
-
-
-* Visibility: **public**
-
+Returns the collection as an (associative) array.
 
 
 
 ### keys
 
-    array Validate\Specs::keys()
+    array keys()
 
-Returns the keys because array_keys() can't (yet).
-
-
-
-* Visibility: **public**
-
-
- 
+Returns the keys.
