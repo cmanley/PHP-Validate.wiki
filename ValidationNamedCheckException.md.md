@@ -1,54 +1,18 @@
-TODO ValidationNamedCheckException
-===============
+Validate\ValidationNamedCheckException
+======================================
 
-ValidationNamedCheckException class.
-
-
+Extends the [Validate\ValidationCheckException](ValidationCheckException.md) class with a custom contructor and getName() accessor method.
+Used for throwing exceptions about failed validations for which the name is known.
 
 
 * Class name: ValidationNamedCheckException
 * Namespace: Validate
-* Parent class: [Validate\ValidationCheckException](Validate-ValidationCheckException.md)
+* Parent class: [Validate\ValidationCheckException](ValidationCheckException.md)
 
+The following classes and methods throw this exception:
 
-
-
-
-Properties
-----------
-
-
-### $name
-
-    protected mixed $name
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $check
-
-    protected mixed $check
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $value
-
-    protected mixed $value
-
-
-
-
-
-* Visibility: **protected**
+* [Validator::validate()](Validator.md#validate)
+* [Validator::validate_pos()](Validator.md#validate_pos)
 
 
 Methods
@@ -57,20 +21,15 @@ Methods
 
 ### __construct
 
-    mixed Validate\ValidationCheckException::__construct(string $check, mixed $value, string $message)
+    __construct(string $name, string $check, mixed $value, string $message = null)
 
 Constructor.
 
-
-
-* Visibility: **public**
-* This method is defined by [Validate\ValidationCheckException](Validate-ValidationCheckException.md)
-
-
 #### Arguments
-* $check **string** - &lt;p&gt;name of check that failed&lt;/p&gt;
-* $value **mixed** - &lt;p&gt;the value that isn&#039;t valid&lt;/p&gt;
-* $message **string** - &lt;p&gt;optional custom message&lt;/p&gt;
+* $name **string** - _name of check that failed_
+* $check **string** - _name of check that failed_
+* $value **mixed** - _the value that isn't valid_
+* $message **string** - _optional custom message_
 
 
 
@@ -78,53 +37,4 @@ Constructor.
 
     string|null Validate\ValidationNamedCheckException::getName()
 
-Return the name of the key, if known, that caused the failure.
-
-
-
-* Visibility: **public**
-
-
-
-
-### getCheck
-
-    string Validate\ValidationCheckException::getCheck()
-
-Return the name of the check that failed.
-
-
-
-* Visibility: **public**
-* This method is defined by [Validate\ValidationCheckException](Validate-ValidationCheckException.md)
-
-
-
-
-### getValue
-
-    mixed Validate\ValidationCheckException::getValue()
-
-Return the value that caused the failure.
-
-
-
-* Visibility: **public**
-* This method is defined by [Validate\ValidationCheckException](Validate-ValidationCheckException.md)
-
-
-
-
-### getValueSimple
-
-    string Validate\ValidationCheckException::getValueSimple()
-
-Return a simplified string representation of the value that caused the failure.
-
-
-
-* Visibility: **public**
-* This method is defined by [Validate\ValidationCheckException](Validate-ValidationCheckException.md)
-
-
- 
+Returns the name of the check, if known, that caused the failure.
