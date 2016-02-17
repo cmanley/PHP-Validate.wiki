@@ -1,8 +1,8 @@
-API Index
-=========
+Classes Index
+=============
 
-* Validate
-    * [Validation](Validate-Validation.md)
+* Validate (namespace)
+    * [Validation](Validate-Validation.md) validates single values
     * [Spec](Validate-Spec.md)
     * [Specs](Validate-Specs.md)
     * [Validator](Validate-Validator.md)
