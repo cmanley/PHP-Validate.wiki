@@ -68,7 +68,7 @@ The following options are supported:
 
 | Key | Description |
 | --- | ----------- |
-| allow_empty   | boolean, allow empty strings to be validated and pass optional check
+| allow_empty   | boolean, allow empty strings to be validated and pass 'optional' check
 | before        | callback that takes a reference to the value as argument so that it can mutate it before validation
 | after         | callback that takes a reference to the value as argument so that it can mutate it after validation
 | default       | any non-null value (even closures!); using this causes null arguments to bypass validation and | | callbacks
