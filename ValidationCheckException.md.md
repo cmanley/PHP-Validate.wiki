@@ -1,43 +1,17 @@
-TODO ValidationCheckException
-===============
+Validate\ValidationCheckException
+=================================
 
-ValidationCheckException class.
-
-
-
+Extends the [Validate\ValidationException](ValidationException.md) class with a custom constructor and some accessor methods to retrieve information about a failed validation.
 
 * Class name: ValidationCheckException
 * Namespace: Validate
-* Parent class: [Validate\ValidationException](Validate-ValidationException.md)
+* Parent class: [Validate\ValidationException](ValidationException.md)
 
+The following classes and methods throw this exception:
 
+* [Validation::validate_ex()](Validation.md#validate_ex)
+* [Spec::validate_ex()](Spec.md#validate_ex)
 
-
-
-Properties
-----------
-
-
-### $check
-
-    protected mixed $check
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $value
-
-    protected mixed $value
-
-
-
-
-
-* Visibility: **protected**
 
 
 Methods
@@ -46,57 +20,36 @@ Methods
 
 ### __construct
 
-    mixed Validate\ValidationCheckException::__construct(string $check, mixed $value, string $message)
+    __construct(string $check, mixed $value, string $message)
 
 Constructor.
 
-
-
-* Visibility: **public**
-
-
 #### Arguments
-* $check **string** - &lt;p&gt;name of check that failed&lt;/p&gt;
-* $value **mixed** - &lt;p&gt;the value that isn&#039;t valid&lt;/p&gt;
-* $message **string** - &lt;p&gt;optional custom message&lt;/p&gt;
+* $check **string** - _name of check that failed_
+* $value **mixed** - _the value that isn't valid_
+* $message **string** - _optional custom message_
 
 
 
 ### getCheck
 
-    string Validate\ValidationCheckException::getCheck()
+    string getCheck()
 
-Return the name of the check that failed.
-
-
-
-* Visibility: **public**
-
+Returns the name of the check that failed.
 
 
 
 ### getValue
 
-    mixed Validate\ValidationCheckException::getValue()
+    mixed getValue()
 
-Return the value that caused the failure.
-
-
-
-* Visibility: **public**
-
+Returns the value that caused the failure.
 
 
 
 ### getValueSimple
 
-    string Validate\ValidationCheckException::getValueSimple()
+    string getValueSimple()
 
-Return a simplified string representation of the value that caused the failure.
+Returns a simplified string representation of the value that caused the failure.
 
-
-
-* Visibility: **public**
-
-
- 
