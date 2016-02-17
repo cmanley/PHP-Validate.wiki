@@ -126,14 +126,14 @@ Returns the value of the 'after' option as passed in the constructor.
 
     boolean optional()
 
-Returns the value of the optional option as passed in the constructor.
+Returns the value of the 'optional' option as passed into the constructor.
 
 
 ### validation
 
     \Validate\Validation|null validation()
 
-Return the value of the 'validation' option as passed in the constructor or created by the constructor.
+Return the value of the 'validation' option as passed into or created by the constructor.
 
 
 ### getLastFailure
