@@ -26,7 +26,7 @@ Methods
 Constructor.
 
 #### Arguments
-* $name **string** - _the checked parameter/key_
+* $name **string** - _the checked parameter/key/field name_
 * $check **string** - _name of the check that failed_
 * $value **mixed** - _the value that isn't valid_
 * $message **string** - _optional custom message; if not given, then a generic message is created based on the other arguments_
@@ -35,6 +35,6 @@ Constructor.
 
 ### getName
 
-    string|null getName()
+    string getName()
 
-Returns the name of the check, if known, that caused the failure.
+Returns the name of the parameter/key/field that caused the failure.
