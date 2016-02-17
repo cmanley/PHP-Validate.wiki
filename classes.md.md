@@ -1,5 +1,5 @@
-Classes Index
-=============
+Classes
+=======
 
 * Validate (namespace)
     * [Validation](Validate-Validation.md) validates single values
