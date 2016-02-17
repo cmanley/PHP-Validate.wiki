@@ -131,7 +131,7 @@ Returns the value of the 'optional' option as passed into the constructor.
 
 ### validation
 
-    Validate\Validation|null validation()
+    Validation|null validation()
 
 Return the value of the 'validation' option as passed into or created by the constructor.
 
