@@ -46,10 +46,7 @@ Key    | Description
 nocase | (boolean, makes allowed_values check case insensitive)
 
 
-All arguments passed to the constructor, can be accessed using read-only property accessors, e.g.: 
-```php
-print $validation->regex . "\n";
-```
+All arguments passed to the constructor, can be accessed using read-only property accessors, e.g.: `print $validation->regex . "\n";`
 
 
 ### validate
