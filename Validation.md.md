@@ -1,8 +1,7 @@
 Validate\Validation
 ===============
 
-Validation class.
-Encapsulates validations for validating single values.
+The Validation class encapsulates validations for validating single non-null values.
 This class may be used stand-alone, but it is typically used as a parameter for the [Spec](Spec.md) constructor.
 
 * Class name: Validation
