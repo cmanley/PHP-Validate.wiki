@@ -1,16 +1,18 @@
-TODO: Validator
-===============
+Validator
+=========
 
 Encapsulates a field definition.
 
 SYNOPSIS
+--------
 
+```php
 # Using named parameters:
 $validator = new Validate\Validator(array(
 	'remove_extra' => true,
 	'specs' => array(
 		'name'	=> array(
-			'type'			=> 'string',
+			'type'		=> 'string',
 			'max_length'	=> 2,
 			'max_length'	=> 30,
 		),
@@ -62,83 +64,11 @@ function my_str_replace() {
 	return str_replace($search, $replace, $subject);
 }
 print my_str_replace('him', 'her', $string);
-
+```
 
 * Class name: Validator
 * Namespace: Validate
 
-
-
-
-
-Properties
-----------
-
-
-### $allow_extra
-
-    protected mixed $allow_extra = null
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $empty_delete
-
-    protected mixed $empty_delete = true
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $empty_null
-
-    protected mixed $empty_null = null
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $prefix
-
-    protected mixed $prefix = ''
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $remove_extra
-
-    protected mixed $remove_extra = false
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $specs
-
-    protected mixed $specs = null
-
-
-
-
-
-* Visibility: **protected**
 
 
 Methods
@@ -147,22 +77,20 @@ Methods
 
 ### __construct
 
-    mixed Validate\Validator::__construct(array $args)
+    __construct(array $args)
 
 Constructor.
 
 The following options are supported:
-<pre>
-allow_extra		- allow extra parameters for which there are no specs.
-empty_delete	- delete empty key value pairs; default true
-empty_null		- null values of empty key value pairs
-prefix			- for nested validators: set this to whatever you want to prefix parameter names with in exception messages.
-remove_extra	- remove extra parameters for which there are no specs.
-specs			- if not given, then no validation will take place
-</pre>
 
-* Visibility: **public**
-
+Key | Description
+--- | -----------
+allow_extra  | allow extra parameters for which there are no specs.
+empty_delete | delete empty key value pairs; default true
+empty_null   | null values of empty key value pairs
+prefix       | for nested validators: set this to whatever you want to prefix parameter names with in exception messages.
+remove_extra | remove extra parameters for which there are no specs.
+specs        | if not given, then no validation will take place
 
 #### Arguments
 * $args **array**
@@ -171,13 +99,10 @@ specs			- if not given, then no validation will take place
 
 ### __get
 
-    mixed Validate\Validator::__get($key)
+    mixed __get($key)
 
-PHP magic method that provides public readonly access to protected properties.
-
-All options passed into the constructor can be read using property accessors, e.g. print $spec->optional . "\n";
-
-* Visibility: **public**
+This is a PHP magic method that provides public read-only property accessors to
+the options passed into the constructor, e.g. `print $spec->optional . "\n";`
 
 
 #### Arguments
@@ -187,46 +112,32 @@ All options passed into the constructor can be read using property accessors, e.
 
 ### specs
 
-    array|null Validate\Validator::specs()
+    array|null specs()
 
-Returns the specs passed to the constructor.
-
-
-
-* Visibility: **public**
-
-
+Returns the [Specs](Specs.md) object passed to the constructor.
 
 
 ### validate
 
-    array Validate\Validator::validate(array $args)
+    array validate(array $args)
 
-Validates the given associative array.
+Uses the specs passed into the constructor to validate the given associative array and returns the possibly modified array.
 
-
-
-* Visibility: **public**
-
+Throws a [ValidationNamedCheckException](ValidationNamedCheckException.md) on validation errors for $arg keys that do have a matching key in the specs.
+Throws a [ValidationException](ValidationException.md) on validation errors for $arg keys that have no key the specs.
 
 #### Arguments
-* $args **array** - &lt;p&gt;associative array&lt;/p&gt;
-
+* $args **array** - _associative array_
 
 
 ### validate_pos
 
-    array Validate\Validator::validate_pos(array $args)
+    array validate_pos(array $args)
 
-Validates a plain positional array of arguments.
+Validates a plain positional array of arguments and returns the possibly modified array.
 
-Since all PHP arrays are really associative, this function reindexes the args and the specs.
-Because of this, you can use still use strings for keys in either the args or the specs.
-
-* Visibility: **public**
+Since all PHP arrays are really associative, this function simply matches the values of the $args with the values of the specs. It throws the same exceptions as [validate()](#validate).
 
 
 #### Arguments
 * $args **array**
-
- 
