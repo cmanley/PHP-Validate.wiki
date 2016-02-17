@@ -131,7 +131,7 @@ Returns the value of the 'optional' option as passed into the constructor.
 
 ### validation
 
-    \Validate\Validation|null validation()
+    Validate\Validation|null validation()
 
 Return the value of the 'validation' option as passed into or created by the constructor.
 
@@ -145,13 +145,13 @@ Return the name of the check that the last validation failed on.
 
 ### validate
 
-    boolean validate(&$arg)
+    boolean validate(mixed &$arg)
 
 Validates the given argument reference. If 'before' or 'after' callback options were passed into the constructor, then these are applied to the argument in order to modify it in place, which is why it is passed by reference.
 
 
 ### validate_ex
 
-    void validate_ex(&$arg)
+    void validate_ex(mixed &$arg)
 
 This simply a wraps the validate() method in order to throw a [ValidationCheckException](ValidationCheckException.md) on failure instead of returning a boolean.
