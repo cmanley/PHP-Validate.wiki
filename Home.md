@@ -3,7 +3,7 @@ PHP-Validate
 
 PHP validation library.
 This is similar to Perl's [Params::Validate](http://search.cpan.org/~drolsky/Params-Validate-1.08/lib/Params/Validate.pm).
-You can use it to validate anything, but most commonly it is used for validating input from HTML forms, fields while reading CSV files, function parameters, ORM arrays, etc.
+You can use it to validate almost anything, but typically it can be used for validating input from HTML forms, fields while reading CSV files, function parameters, ORM arrays, etc.
 
 ### Requirements:
 *  PHP 5.3.0 or newer
@@ -11,7 +11,7 @@ You can use it to validate anything, but most commonly it is used for validating
 ### Usage:
 All the classes contain PHP documentation, so you can start by reading the [API documention](classes.md).
 
-**Example:**
+**Example of function associative array parameter validation:**
 ```php
 <?php
 require_once('lib/Validate/Validator.class.php');
@@ -41,7 +41,9 @@ function save_student_score(array $params) {
 			),
 		),
 	)))->validate($params);
+
 	// Insert $params into database here.
+
 }
 	
 $error = null;
