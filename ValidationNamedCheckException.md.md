@@ -35,6 +35,6 @@ Constructor.
 
 ### getName
 
-    string|null Validate\ValidationNamedCheckException::getName()
+    string|null getName()
 
 Returns the name of the check, if known, that caused the failure.
