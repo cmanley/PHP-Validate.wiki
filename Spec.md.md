@@ -69,11 +69,11 @@ The following options are supported:
 | Key | Description |
 | --- | ----------- |
 | allow_empty   | boolean, allow empty strings to be validated and pass 'optional' check
-| before        | callback that takes a reference to the value as argument so that it can mutate it before validation
-| after         | callback that takes a reference to the value as argument so that it can mutate it after validation
-| default       | any non-null value (even closures!); null arguments to validate() are replaced with this (or it's result in if it's a closure).
+| before        | Callback that takes a reference to the value as argument so that it can mutate it before validation. It may trigger validation failure by returning boolean false.
+| after         | Callback that takes a reference to the value as argument so that it can mutate it after validation. It may trigger validation failure by returning boolean false.
+| default       | Any non-null value (even closures!); null arguments to validate() are replaced with this (or it's result in if it's a closure).
 | optional      | boolean, if true, then null values are allowed
-| description   | optional description used in exception messages
+| description   | Optional description used in exception messages
 | validation    | Validation object
 
 For convenience sake, if unknown arguments are passed and no "validation" option is given, then the Validation object is created using those arguments.
