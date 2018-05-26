@@ -47,7 +47,7 @@ $params = $validator->validate($params);
 
 # Using positional parameters:
 function my_str_replace() {
-	my $args = (new Validate\Validator(array(
+	$args = (new Validate\Validator(array(
 		'specs' => array(
 			array(
 				'type' => 'scalar',
@@ -59,7 +59,7 @@ function my_str_replace() {
  				'type' => 'scalar',
 			),
 		),
-	))->validate_pos(func_get_args());
+	)))->validate_pos(func_get_args());
 	$search		= $args[0];
 	$replace	= $args[1];
 	$subject	= $args[2];
