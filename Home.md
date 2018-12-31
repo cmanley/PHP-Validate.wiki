@@ -14,7 +14,7 @@ All the classes contain PHP documentation, so you can start by reading the [API 
 **Example of function associative array parameter validation:**
 ```php
 <?php
-require_once('lib/Validate/Validator.class.php'); // or composer autoloader
+require_once('/path/to/Validate/Validator.php'); // or use composer autoloader
 
 function save_student_score(array $params) {
 	// Create the validator object. By using static, it is only created once and persists for all function calls.
