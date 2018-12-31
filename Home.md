@@ -14,20 +14,23 @@ All the classes contain PHP documentation, so you can start by reading the [API 
 **Example of function associative array parameter validation:**
 ```php
 <?php
-require_once('lib/Validate/Validator.class.php');
+require_once('lib/Validate/Validator.class.php'); // or composer autoloader
 
 function save_student_score(array $params) {
-	$params = (new Validate\Validator(array(
+	// Create the validator object. By using static, it is only created once and persists for all function calls.
+	static $validator = new \Validate\Validator(array(
+		'trim' => true, // trim all string values
+		'empty_null' => true, // convert empty string values to null
 		'specs' => array(
 			'name'	=> array(
-				'type'			=> 'string',
-				'max_length'	=> 2,
-				'max_length'	=> 30,
+				'type' => 'string',
+				'mb_max_length'	=> 2,
+				'mb_max_length'	=> 30,
 			),
 			'birthdate' => array(
-				'type'	=> 'string',
-				'regex'	=> '#^[0-3]\d/[01]\d/\d{4}$#', // expect dd/mm/yyyy
-				'after'	=> function(&$value) { // want yyyy-mm-dd
+				'type'  => 'string',
+				'regex' => '#^[0-3]\d/[01]\d/\d{4}$#', // expect dd/mm/yyyy
+				'after' => function(&$value) { // want yyyy-mm-dd
 					if (is_string($value) && preg_match('#^(\d{2})/(\d{2})/(\d{4})$#', $value, $matches)) {
 						$value = $matches[3] . '-' . $matches[2] . '-' . $matches[1];
 					}
@@ -35,12 +38,15 @@ function save_student_score(array $params) {
 				'optional' => true,
 			),
 			'score' => array(
-				'types' => array('float', 'integer'),
-				'max_value'	=> 10,
-				'min_value'	=> 0,
+				'types'     => array('float', 'integer'),
+				'max_value' => 10,
+				'min_value' => 0,
 			),
 		),
-	)))->validate($params);
+	));
+
+	// Actually validate the parameters. This will throw an exception in invalid parameters are found.
+	$params = $validator->validate($params);
 
 	// Insert $params into database here.
 
@@ -62,4 +68,4 @@ else {
 ```
 
 ### Licensing
-All of the code in this library is licensed under the MIT license as included in the LICENSE file
+All of the code in this library is licensed under the MIT license as included in the LICENSE file.
